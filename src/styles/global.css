@@ -635,3 +635,38 @@
 		}
 	}
 }
+
+/*
+ * Home project cards. From lg the cards keep a quarter of the row each; with
+ * more than four the row scrolls sideways (snapping per card, no scrollbar)
+ * and ← / → in the section heading step through it. The focus outline sits on
+ * the card border so the scroller does not clip it.
+ */
+@layer components {
+	.project-row-controls {
+		@apply hidden gap-2 lg:flex;
+	}
+
+	@variant lg {
+		.project-row {
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+
+			& > li {
+				flex: 0 0 calc((100% - 3 * --spacing(6)) / 4);
+				scroll-snap-align: start;
+			}
+
+			& a:focus-visible {
+				outline-offset: -1px;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.project-row {
+			scroll-behavior: smooth;
+		}
+	}
+}

@@ -1,0 +1,46 @@
+---
+title: "VIP: Virtual Interview Patient"
+slug: "virtual-patient"
+context: "Voice-first LLM patient · hackaTUM 2026, Avelios challenge"
+role: "Persona & behaviour engine"
+year: 2026
+result: "hackaTUM · 36 h"                         # card footer
+summary: "A voice-first virtual patient that medical students take a history from. Built in 36 hours by a team of three at hackaTUM 2026: the student talks to an LLM-driven patient, orders examinations, commits to a diagnosis and gets a score and feedback on what they found and how they communicated."
+media: "media/virtual-patient/consultation.mp4"  # home card hover preview
+slides:                                          # project page carousel, in order
+  - type: "video"
+    src: "media/virtual-patient/consultation.mp4"
+    poster: "media/virtual-patient/consultation.jpg"
+    title: "A full consultation"
+    text: "History taking, examination, diagnosis and score in one consultation."
+    speed: "2×"
+  - type: "image"
+    src: "./under-the-hood.png"
+    alt: "A consultation with the Under the hood panel showing the patient's persona, mood, unspoken thoughts and revealed secrets"
+    title: "Under the hood"
+    text: "Showcase mode: the patient's archetype, live mood, unspoken thoughts and which hidden facts the student has uncovered."
+  - type: "image"
+    src: "./architecture.png"
+    alt: "Architecture diagram of one voice turn, from the student's speech to the patient's spoken answer"
+    title: "One voice turn"
+    text: "Speech to text and tone analysis, the patient engine, an in-character reply and emotional text-to-speech."
+tags: ["Python", "FastAPI", "OpenAI API", "Pydantic", "JavaScript", "pytest"]
+repo_url: "https://github.com/jovanv123/samuraji2026"
+featured: false
+---
+
+## Problem
+
+Medical students need practice taking patient histories, but an LLM chatbot makes a poor patient: it volunteers everything, invents symptoms and sounds the same every time. The Avelios challenge asked for a patient that feels real, stays medically consistent and has a personality of its own.
+
+## My role
+
+I built the persona and behaviour engine. Every patient is generated from a hand-reviewed case file: age, life, personality, worries and voice are sampled from distributions, so two patients with the same disease play out differently.
+
+- **Selective disclosure**: Facts come out only when the right question is asked, in lay language. A downplayer says "not really" about smoking until pressed.
+- **Live mood**: The patient's mood shifts with how the student talks to them and drives their emotion, voice and openness.
+- **No leaks**: The diagnosis lives in an examiner view the prompt builder never reads, so the patient cannot reveal it.
+
+## Results
+
+A working voice demo on desktop and mobile, with every pipeline stage timed, and 321 passing tests covering the API, persona sampling, disclosure rules and scoring.

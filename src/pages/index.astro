@@ -71,10 +71,19 @@ const row = 'grid gap-x-8 gap-y-3 py-8 md:grid-cols-12';
 
 	<section id="projects" aria-labelledby="projects-heading" class="scroll-mt-24 border-y border-border bg-surface">
 		<div class="mx-auto max-w-content px-4 py-8 md:px-8 md:py-14">
-			<h2 id="projects-heading" class="meta border-b border-border pb-4 text-text">
-				<span class="text-muted">01 —</span> {site.projects.heading}
-			</h2>
-			<ul class="mt-10 grid gap-6 md:grid-cols-2 lg:-mx-6 lg:grid-cols-4" aria-label={site.featured.heading}>
+			<div class="flex items-center justify-between gap-4 border-b border-border pb-4">
+				<h2 id="projects-heading" class="meta text-text">
+					<span class="text-muted">01 —</span> {site.projects.heading}
+				</h2>
+				{/* More than four cards: the desktop row scrolls sideways, one card per click. */}
+				{projects.length > 4 && (
+					<div class="project-row-controls" data-row-controls>
+						<button type="button" class="carousel-button season-button" aria-label="Previous projects" data-prev>←</button>
+						<button type="button" class="carousel-button season-button" aria-label="More projects" data-next>→</button>
+					</div>
+				)}
+			</div>
+			<ul class="project-row mt-10 grid gap-6 md:grid-cols-2 lg:-mx-6 lg:flex" aria-label={site.featured.heading} data-row>
 				{projects.map(({ data }, i) => (
 					<li class="min-w-0">
 						<a href={resolveHref(`projects/${data.slug}/`)} class="group flex h-full flex-col border border-border bg-background text-text no-underline hover:border-accent-hover hover:text-text focus-visible:border-accent">
@@ -195,4 +204,20 @@ const row = 'grid gap-x-8 gap-y-3 py-8 md:grid-cols-12';
 			video.currentTime = 0;
 		});
 	}
+
+	// Desktop project row: ← / → scroll by one card, wrapping around at the ends.
+	const row = document.querySelector<HTMLElement>('[data-row]')!;
+	const controls = document.querySelector('[data-row-controls]');
+	const step = () => {
+		const [first, second] = row.children;
+		return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+	};
+	controls?.querySelector('[data-prev]')!.addEventListener('click', () => {
+		if (row.scrollLeft <= 1) row.scrollTo({ left: row.scrollWidth });
+		else row.scrollBy({ left: -step() });
+	});
+	controls?.querySelector('[data-next]')!.addEventListener('click', () => {
+		if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 1) row.scrollTo({ left: 0 });
+		else row.scrollBy({ left: step() });
+	});
 </script>

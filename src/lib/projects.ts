@@ -4,10 +4,14 @@ import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { posterFor } from './site';
 
-/** Featured first, then newest. Shared by the home list and "Next project". */
+/** By `order`, then featured first, then newest. Shared by the home list and "Next project". */
 export async function getProjects() {
+	const order = (data: CollectionEntry<'projects'>['data']) => data.order ?? Infinity;
 	return (await getCollection('projects')).sort(
-		(a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
+		(a, b) =>
+			order(a.data) - order(b.data) ||
+			Number(b.data.featured) - Number(a.data.featured) ||
+			b.data.year - a.data.year,
 	);
 }
 

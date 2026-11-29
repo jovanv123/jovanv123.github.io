@@ -639,12 +639,17 @@
 /*
  * Home project cards. From lg the cards keep a quarter of the row each; with
  * more than four the row scrolls sideways (snapping per card, no scrollbar)
- * and ← / → in the section heading step through it. The focus outline sits on
+ * and ← / → beside the row step through it (outside it from xl, over its
+ * edges below). The focus outline sits on
  * the card border so the scroller does not clip it.
  */
 @layer components {
-	.project-row-controls {
-		@apply hidden gap-2 lg:flex;
+	.project-row-prev {
+		@apply left-0 max-lg:hidden xl:right-full xl:left-auto xl:mr-4;
+	}
+
+	.project-row-next {
+		@apply right-0 max-lg:hidden xl:left-full xl:right-auto xl:ml-4;
 	}
 
 	@variant lg {

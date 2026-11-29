@@ -95,6 +95,8 @@ const projects = defineCollection({
 			repo_url: z.url().optional(),
 			paper_url: z.url().optional(),
 			featured: z.boolean(),
+			// Position on the home list and in "Next project" (lowest first); unset ones follow, featured then newest.
+			order: z.number().int().optional(),
 		});
 	},
 });

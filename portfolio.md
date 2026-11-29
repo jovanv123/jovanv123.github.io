@@ -215,7 +215,7 @@ contact:
   show_email: true
 
 socials:
-  github:   ""                    # TODO
+  github:   "https://github.com/jovanv123"
   linkedin: ""                    # TODO
   scholar:  ""                    # once the paper is out
   youtube:  ""                    # optional, for long demo videos

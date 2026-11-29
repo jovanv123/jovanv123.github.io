@@ -306,11 +306,11 @@
 
 	/* Term lists ("**Name**: description" items): a row of columns, hairline dividers between; stacked on mobile. */
 	.cs-terms {
-		@apply grid grid-cols-1 divide-y divide-border md:grid-flow-col md:auto-cols-fr md:divide-x md:divide-y-0;
+		@apply grid grid-cols-1 divide-y divide-border lg:grid-flow-col lg:auto-cols-fr lg:divide-x lg:divide-y-0;
 	}
 
 	.cs-body .cs-terms > li {
-		@apply mt-0 py-3 first:pt-0 last:pb-0 md:px-5 md:py-0 md:first:pl-0 md:last:pr-0;
+		@apply mt-0 py-3 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0;
 	}
 
 	.cs-term {
@@ -347,8 +347,8 @@
 	}
 
 	/* Flowchart diagrams (Flowchart, rendered at build time): 1px near-black strokes, white nodes,
-	   accent key path, mono labels. Scales to the column (max ~320px tall) from md; on mobile it keeps
-	   its natural width and scrolls inside the frame. The section body takes the full column. */
+	   accent key path, mono labels. Scales to the column (max ~320px tall) from lg; below it keeps its
+	   natural width and scrolls inside the frame. The section body takes the full column. */
 	.cs-body:has(.diagram) {
 		@apply max-w-none;
 
@@ -361,7 +361,7 @@
 		@apply mt-6 overflow-x-auto;
 
 		& svg {
-			@apply block h-auto max-h-diagram w-full max-w-(--diagram-width) max-md:w-(--diagram-width) max-md:max-w-none;
+			@apply block h-auto max-h-diagram w-full max-w-(--diagram-width) max-lg:w-(--diagram-width) max-lg:max-w-none;
 		}
 
 		& text {

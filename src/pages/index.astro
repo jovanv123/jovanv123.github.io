@@ -20,7 +20,7 @@ const thumbs = await Promise.all(
 	projects.map(async ({ data }) => {
 		const cover = await coverUrl(data);
 		const video = data.slides.find((slide) => slide.type === 'video');
-		return cover ?? (video ? videoPoster(video) : data.media && videoPoster({ src: data.media }));
+		return cover ?? (data.media ? videoPoster({ src: data.media }) : video && videoPoster(video));
 	}),
 );
 

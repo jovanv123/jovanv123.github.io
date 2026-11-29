@@ -209,8 +209,9 @@ const readout = ['x', 'y', 'θ', 'v', 'ω', 'goal —', 'path —', 'explored 0%
 		hpos[c] = i;
 	}
 
-	// A* (octile heuristic, binary heap with decrease-key). Returns t, or the closest
-	// reached free cell when t is unreachable. Inside a margin the robot may escape at a cost.
+	// A* (octile heuristic, binary heap with decrease-key). Returns t, or, when t is unreachable
+	// (a click in a margin or beside the text), the reached cell clear of margins closest to it.
+	// Inside a margin the robot may escape at a cost.
 	function astar(s: number, t: number) {
 		run++;
 		hn = 0;
@@ -225,7 +226,7 @@ const readout = ['x', 'y', 'θ', 'v', 'ω', 'goal —', 'path —', 'explored 0%
 			if (k === t) return k;
 			closed[k] = run;
 			const hk = octile(k, t);
-			if (hk < bestH && state[k] === 1 && !stat[k]) (bestH = hk), (best = k);
+			if (hk < bestH && !stat[k]) (bestH = hk), (best = k); // known or not: unknown cells are traversable
 			const i = k % NX, j = (k / NX) | 0;
 			for (let m = 0; m < 8; m++) {
 				const a = i + DI[m], b = j + DJ[m];

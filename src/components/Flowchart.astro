@@ -7,7 +7,7 @@ interface Props {
 }
 
 // Static SVG diagram rendered at build time. Scales down to the column on desktop
-// (max ~320px tall); on mobile it keeps its natural width and scrolls inside the frame.
+// (max ~320px tall) from lg; below it keeps its natural width and scrolls inside the frame.
 const { code } = Astro.props;
 let hash = 0;
 for (const ch of code) hash = (hash * 31 + ch.charCodeAt(0)) | 0;

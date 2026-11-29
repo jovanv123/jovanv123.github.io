@@ -119,7 +119,7 @@ const sizes = '(min-width: 1100px) 1100px, 100vw';
 		{links.length > 0 && (
 			<section class="cs-section" aria-labelledby="links-heading">
 				<div class="cs-head"><span class="cs-num"></span><h2 id="links-heading">Links</h2></div>
-				<ul class="cs-body divide-y divide-border">
+				<ul class="cs-body divide-y divide-border md:self-center">
 					{links.map((link) => (
 						<li class="py-3 first:pt-0 last:pb-0"><a href={link.href}>{link.label}</a></li>
 					))}

@@ -64,7 +64,7 @@ nav:
     - { label: "Work",       href: "#projects" }
     - { label: "Focus",      href: "#focus" }
     - { label: "Experience", href: "#experience" }
-    - { label: "CV",         href: "assets/Jovan_Vasic_CV-2.pdf" }
+    - { label: "CV",         href: "assets/Jovan_Vasic_CV.pdf" }
     - { label: "Contact",    href: "#contact" }
 
 # ------------------------------------------------------------
@@ -76,7 +76,7 @@ profile:
   location: "Munich, DE"
   photo: ""                       # optional; this layout works without one
   email: ""                       # TODO
-  cv: "assets/Jovan_Vasic_CV-2.pdf"
+  cv: "assets/Jovan_Vasic_CV.pdf"
   status: "MSc MRBE @ TUM · open to HiWi & research positions"   # mono line with accent dot
 
 hero:
